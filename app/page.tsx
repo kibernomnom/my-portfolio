@@ -391,8 +391,8 @@ function LanguagePill({ lang, setLang }: LangSetterProps) {
   return (
     <div className="inline-flex rounded-full border border-[#8a5a34]/20 bg-[#f9efe3]/90 p-1 shadow-[0_10px_35px_rgba(106,63,29,0.12)] backdrop-blur">
       {[
-        { key: "ru", label: "RU" },
-        { key: "en", label: "EN" },
+        { key: "ru" as Lang, label: "RU" },
+        { key: "en" as Lang, label: "EN" },
       ].map((item) => (
         <button
           key={item.key}

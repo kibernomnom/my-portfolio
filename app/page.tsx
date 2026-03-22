@@ -269,11 +269,22 @@ const faqs = [
   },
 ];
 
-function useActiveSection(ids) {
-  const [active, setActive] = useState(ids[0]);
+type Lang = "ru" | "en";
+
+type LangProps = {
+  lang: Lang;
+};
+
+type LangSetterProps = {
+  lang: Lang;
+  setLang: React.Dispatch<React.SetStateAction<Lang>>;
+};
+
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState<string>(ids[0] ?? "");
 
   useEffect(() => {
-    const observers = [];
+    const observers: IntersectionObserver[] = [];
     ids.forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
@@ -376,7 +387,7 @@ function FloatingCoffeeBeans() {
   );
 }
 
-function LanguagePill({ lang, setLang }) {
+function LanguagePill({ lang, setLang }: LangSetterProps) {
   return (
     <div className="inline-flex rounded-full border border-[#8a5a34]/20 bg-[#f9efe3]/90 p-1 shadow-[0_10px_35px_rgba(106,63,29,0.12)] backdrop-blur">
       {[
@@ -399,8 +410,8 @@ function LanguagePill({ lang, setLang }) {
   );
 }
 
-function Navbar({ lang, setLang }) {
-  const [open, setOpen] = useState(false);
+function Navbar({ lang, setLang }: LangSetterProps) {
+  const [open, setOpen] = useState<boolean>(false);
   const activeSection = useActiveSection(navItems.map((item) => item.id));
 
   return (
@@ -500,7 +511,7 @@ function Navbar({ lang, setLang }) {
   );
 }
 
-function Hero({ lang }) {
+function Hero({ lang }: LangProps) {
   const { scrollYProgress } = useScroll();
   const y1 = useTransform(scrollYProgress, [0, 1], [0, -180]);
   const y2 = useTransform(scrollYProgress, [0, 1], [0, -80]);
@@ -710,7 +721,7 @@ function Hero({ lang }) {
   );
 }
 
-function Services({ lang }) {
+function Services({ lang }: LangProps) {
   return (
     <section id="services" className="px-4 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
@@ -757,7 +768,7 @@ function Services({ lang }) {
   );
 }
 
-function Skills({ lang }) {
+function Skills({ lang }: LangProps) {
   return (
     <section id="skills" className="px-4 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
@@ -817,7 +828,7 @@ function Skills({ lang }) {
   );
 }
 
-function SystemSection({ lang }) {
+function SystemSection({ lang }: LangProps) {
   return (
     <section id="system" className="relative px-4 py-20 md:px-8 md:py-28">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(155,104,58,0.08),transparent_40%)]" />
@@ -870,7 +881,7 @@ function SystemSection({ lang }) {
   );
 }
 
-function ProjectShowcase({ lang }) {
+function ProjectShowcase({ lang }: LangProps) {
   return (
     <section id="projects" className="px-4 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
@@ -925,7 +936,7 @@ function ProjectShowcase({ lang }) {
   );
 }
 
-function TrustStrip({ lang }) {
+function TrustStrip({ lang }: LangProps) {
   const points = [
     {
       ru: "Фокус на пользе, а не на лишнем визуальном шуме",
@@ -964,7 +975,7 @@ function TrustStrip({ lang }) {
   );
 }
 
-function Testimonials({ lang }) {
+function Testimonials({ lang }: LangProps) {
   return (
     <section className="px-4 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-7xl">
@@ -1010,8 +1021,8 @@ function Testimonials({ lang }) {
   );
 }
 
-function FAQ({ lang }) {
-  const [openIndex, setOpenIndex] = useState(0);
+function FAQ({ lang }: LangProps) {
+  const [openIndex, setOpenIndex] = useState<number>(0);
 
   return (
     <section className="px-4 py-20 md:px-8 md:py-28">
@@ -1077,7 +1088,7 @@ function FAQ({ lang }) {
   );
 }
 
-function Contact({ lang }) {
+function Contact({ lang }: LangProps) {
   return (
     <section id="contact" className="px-4 pb-20 pt-20 md:px-8 md:pb-28 md:pt-28">
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.95fr_1.05fr]">
@@ -1197,7 +1208,7 @@ function Contact({ lang }) {
   );
 }
 
-function Footer({ lang, setLang }) {
+function Footer({ lang, setLang }: LangSetterProps) {
   return (
     <footer className="px-4 pb-10 pt-4 md:px-8">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 rounded-[2rem] border border-[#8a5a34]/15 bg-[#fff8f1]/75 px-6 py-6 shadow-[0_16px_45px_rgba(90,56,30,0.08)] md:flex-row md:px-8">
@@ -1218,7 +1229,7 @@ function Footer({ lang, setLang }) {
 }
 
 export default function PortfolioCoffeeLanding() {
-  const [lang, setLang] = useState("ru");
+  const [lang, setLang] = useState<Lang>("ru");
 
   useEffect(() => {
     document.documentElement.style.scrollBehavior = "smooth";
